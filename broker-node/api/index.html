@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Dados do Sensor</h1>
+    <div id="status">Conectando...</div>
+    <ul id="mensagens"></ul>
+
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    
+    <script>
+        // Conecta usando o protocolo WS (WebSockets) na porta 9001
+        const client = mqtt.connect('ws://localhost:9001');
+
+        client.on('connect', () => {
+            document.getElementById('status').innerText = 'Conectado ao Broker';
+            client.subscribe('projeto/sensor');
+        });
+
+        client.on('message', (topic, message) => {
+            const ul = document.getElementById('mensagens');
+            const li = document.createElement('li');
+            li.innerText = `[${new Date().toLocaleTimeString()}]: ${message.toString()}`;
+            ul.appendChild(li);
+        });
+    </script>
+</body>
+</html>
